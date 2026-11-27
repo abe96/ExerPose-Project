@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExerPose: Live 3D Motion Capture with Two Smartphone Cameras</title>
+  <meta name="description" content="ExerPose tracks an athlete's 3D joints and joint angles live from two smartphone cameras, calibrating them from the athlete's own movement.">
+  <meta property="og:title" content="ExerPose: Live 3D Motion Capture with Two Smartphone Cameras">
+  <meta property="og:description" content="Live 3D joints and joint angles from two smartphone cameras, at 30 fps, with no calibration board.">
+  <meta property="og:image" content="media/rehab_arm_abduction_elbow.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2026-11-27">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="name">ExerPose</span>: Live 3D Motion Capture with Two Smartphone Cameras</h1>
+    <ul class="authors">
+      <li>Harold Abraham Joseph<sup>1</sup></li>
+      <li>Anusha Withana<sup>2</sup></li>
+      <li>JeongGil Ko<sup>3</sup></li>
+      <li>Shubham Jain<sup>4</sup></li>
+      <li>Suman Banerjee<sup>5</sup></li>
+      <li>Thivya Kandappu<sup>1</sup></li>
+      <li>Rajesh Balan<sup>1</sup></li>
+    </ul>
+    <ul class="affiliations">
+      <li><sup>1</sup>Singapore Management University</li>
+      <li><sup>2</sup>University of Sydney</li>
+      <li><sup>3</sup>Yonsei University</li>
+      <li><sup>4</sup>Stony Brook University</li>
+      <li><sup>5</sup>University of Wisconsin&ndash;Madison</li>
+    </ul>
+    <p class="status">Paper under review</p>
+    <p class="tagline">Two smartphone cameras and a laptop track an athlete's 3D joints and joint angles live, calibrating the cameras from the athlete's own movement, with no calibration board.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="stats" aria-label="Key results">
+    <div class="stat"><span class="value">30&nbsp;fps</span><span class="label">live joint angles from two phones</span></div>
+    <div class="stat"><span class="value">200&nbsp;ms</span><span class="label">median latency, camera to joint angles</span></div>
+    <div class="stat"><span class="value">0.57%</span><span class="label">frames with joint jumps under fast motion, against 11.0% for Structural Triangulation</span></div>
+    <div class="stat"><span class="value">5.23&deg;</span><span class="label">joint-angle error live, against 4.06&deg; for offline OpenCap with a checkerboard</span></div>
+    <div class="stat"><span class="value">&lt;&nbsp;60&nbsp;s</span><span class="label">to the first 3D pose, calibration included</span></div>
+  </section>
+
+  <section id="moments" aria-label="Where the other methods fail">
+    <h2>Where the other methods fail</h2>
+    <p class="lead">One frame from each video below, with the motion capture and ExerPose outlined. Click a frame to watch its video.</p>
+    <div class="moments">
+      <a href="#clip-arm-abduction"><img src="media/rehab_arm_abduction_elbow.jpg" loading="lazy" alt="Arm abduction: the other methods put the right elbow 204 to 275 mm from the motion capture; ExerPose 45 mm."></a>
+      <a href="#clip-leg-abduction"><img src="media/rehab_leg_abduction_wrist.jpg" loading="lazy" alt="Leg abduction: the other methods put the right wrist 133 to 476 mm from the motion capture; ExerPose 31 mm."></a>
+      <a href="#clip-arm-vw"><img src="media/rehab_arm_vw_wrist.jpg" loading="lazy" alt="Arm V-W raise: the other methods put the right wrist 316 to 430 mm from the motion capture; ExerPose 90 mm."></a>
+    </div>
+  </section>
+
+  <section id="failures">
+    <h2>When other methods fail</h2>
+    <p class="lead">
+      Each video shows both cameras (faces blurred), the motion capture, and four methods given the same 2D detections and
+      the same cameras. The number under each skeleton is that joint's distance from the motion capture, and the strip
+      below plots it over the clip. When one camera misplaces a joint, triangulation follows the error and the fit without
+      learning holds the joint where it was; ExerPose keeps the joint on the athlete.
+    </p>
+    <div class="grid two">
+      <figure id="clip-arm-abduction">
+        <video controls muted loop playsinline preload="metadata" poster="media/rehab_arm_abduction_elbow.jpg">
+          <source src="media/rehab_arm_abduction_elbow.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Arm abduction, right elbow.</strong> As the right arm rises overhead, Structural Triangulation and
+          its One Euro-filtered version keep the upper arm at shoulder height, 275 and 271&nbsp;mm from the motion capture
+          at the frame shown, and ExerPose with nothing learned is 204&nbsp;mm off. ExerPose follows the raised arm to within
+          45&nbsp;mm. Over the clip, the four mean errors at the elbow are 143, 155, 119 and 75&nbsp;mm.</figcaption>
+      </figure>
+      <figure id="clip-leg-abduction">
+        <video controls muted loop playsinline preload="metadata" poster="media/rehab_leg_abduction_wrist.jpg">
+          <source src="media/rehab_leg_abduction_wrist.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Leg abduction, right wrist.</strong> At the frame shown, the other methods put the right wrist
+          170, 133 and 476&nbsp;mm from the motion capture. ExerPose is 31&nbsp;mm away. Over the clip, the four mean errors
+          at the wrist are 60, 53, 351 and 42&nbsp;mm.</figcaption>
+      </figure>
+      <figure id="clip-arm-vw">
+        <video controls muted loop playsinline preload="metadata" poster="media/rehab_arm_vw_wrist.jpg">
+          <source src="media/rehab_arm_vw_wrist.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Arm V&ndash;W raise, right wrist.</strong> At the frame shown, the other methods put the right
+          wrist 343, 316 and 430&nbsp;mm from the motion capture. ExerPose is 90&nbsp;mm away. Over the clip, the four mean
+          errors at the wrist are 125, 128, 149 and 54&nbsp;mm.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="learning">
+    <h2>What learning adds</h2>
+    <p class="lead">
+      ExerPose fits a skeleton with fixed limb lengths to both cameras' detections, starting from a pose that a learned
+      model predicts from recent motion. The fit removes most joint jumps; the learned prediction makes the measurements
+      better. On exercise recordings it lowers joint-angle error by <strong>13&ndash;15%</strong> and peak-speed error by
+      <strong>32%</strong>, and under fast motion it removes a further <strong>27&ndash;55%</strong> of the remaining jumps.
+      These videos show only ExerPose with and without learning: the same fit, starting from the previous pose (nothing
+      learned) or from the learned prediction.
+    </p>
+    <div class="grid two">
+      <figure id="clip-hidden-wrist">
+        <video controls muted loop playsinline preload="metadata" poster="media/learning_hidden_wrist.jpg">
+          <source src="media/learning_hidden_wrist.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Arm abduction, right wrist hidden from one camera.</strong> For 15 frames (shaded in the strip)
+          only one camera sees the right wrist, which still constrains it to a ray. Without learning, the previous pose
+          holds the wrist back and its error rises from 89 to 170&nbsp;mm as the arm moves on; ExerPose carries the wrist
+          along the motion and stays near 95&nbsp;mm.</figcaption>
+      </figure>
+      <figure id="clip-squat-ankle">
+        <video controls muted loop playsinline preload="metadata" poster="media/learning_squat_ankle.jpg">
+          <source src="media/learning_squat_ankle.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Squat, right ankle.</strong> At the frame shown, ExerPose with nothing learned puts the right
+          ankle 581&nbsp;mm from the motion capture; ExerPose is 27&nbsp;mm away. Over the clip, their mean errors at the
+          ankle are 229 and 20&nbsp;mm.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Synchronize</h3><p>Each phone streams video with its sensor capture times. The laptop maps both
+        clocks onto one timeline and reads the second camera at the first camera's capture time.</p></div>
+      <div class="step"><h3>Calibrate from movement</h3><p>About 10&nbsp;s of whole-body movement places the cameras:
+        structure-from-motion on body keypoints, refined with the athlete's skeleton, with height setting the scale and
+        the phone's gravity reading setting vertical.</p></div>
+      <div class="step"><h3>Repair live</h3><p>A learned model predicts the next pose; a fit of limb geometry to both
+        cameras' detections corrects it, so one reliable view still constrains a joint the other camera loses.</p></div>
+    </div>
+    <figure class="diagram">
+      <img src="media/architecture.png" alt="The two phones stream video and capture times to the laptop, which synchronizes them, detects 2D keypoints, repairs the two-view pose and computes markers and joint angles.">
+    </figure>
+  </section>
+
+  <section id="sports">
+    <h2>Fast sports</h2>
+    <p class="lead">
+      AthletePose3D's athletes move their joints faster than 12&nbsp;m/s. Each video shows the motion capture and the
+      methods in 3D, given the same detections and the dataset's cameras: the first two against all four methods, the
+      third ExerPose with and without learning. The videos play at half speed.
+    </p>
+    <div class="grid two">
+      <figure id="clip-glide">
+        <video controls muted loop playsinline preload="metadata" poster="media/ap3d_glide_wrist.jpg">
+          <source src="media/ap3d_glide_wrist.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Glide shot put, left wrist (AthletePose3D).</strong> At the frame shown, Structural
+          Triangulation and its One Euro-filtered version both put the left wrist 1.2&nbsp;m from the motion capture and
+          ExerPose with nothing learned 439&nbsp;mm. ExerPose is 44&nbsp;mm away.</figcaption>
+      </figure>
+      <figure id="clip-flip">
+        <video controls muted loop playsinline preload="metadata" poster="media/ap3d_flip_wrist.jpg">
+          <source src="media/ap3d_flip_wrist.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Figure skating flip, left wrist (AthletePose3D).</strong> At the frame shown, the other methods
+          swing the left arm out, 848, 904 and 449&nbsp;mm from the motion capture. ExerPose keeps it in, 27&nbsp;mm
+          away.</figcaption>
+      </figure>
+      <figure id="clip-combination">
+        <video controls muted loop playsinline preload="metadata" poster="media/ap3d_combination_ankle_learning.jpg">
+          <source src="media/ap3d_combination_ankle_learning.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Figure skating combination, left ankle (AthletePose3D).</strong> At the frame shown, ExerPose
+          with nothing learned plants the left foot 443&nbsp;mm from the motion capture; ExerPose keeps the leg lifted,
+          22&nbsp;mm away.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="gym">
+    <h2>In the gym</h2>
+    <p class="lead">
+      Lifters 1 and 2 in a gym, filmed by the two phones. Choose a lifter and exercise, then drag ExerPose's 3D skeleton to turn it;
+      the video beside it is one of the two phones, with faces blurred. Each bar is a repetition's mean velocity, shown when the repetition ends.
+      The rule flags lifter 2's squat set at repetition 5, where both coaches who rated the video also stopped it. Over 29
+      squat and deadlift repetitions, ExerPose's repetition velocity is within a median 0.03&nbsp;m/s (5%) of velocities
+      computed by hand from the video.
+    </p>
+    <div id="gym-viewer">
+      <div class="viewer-controls">
+        <select id="gym-set" aria-label="Lifter and exercise"></select>
+      </div>
+      <div class="viewer">
+        <video id="gym-video" controls muted loop playsinline preload="auto"></video>
+        <div class="stage" id="gym-3d" aria-label="ExerPose's 3D skeleton; drag to turn it">
+          <span class="label">ExerPose's 3D skeleton</span>
+          <span class="hint">Drag to turn &middot; scroll to zoom</span>
+        </div>
+      </div>
+      <div class="bars" id="gym-bars" aria-label="Mean velocity of each repetition"></div>
+      <p class="viewer-status" id="gym-status">Loading the 3D viewer…</p>
+      <script>
+        // Browsers block the viewer's files when the page is opened as a local file: say so instead of staying blank.
+        if (location.protocol === "file:") {
+          document.getElementById("gym-status").textContent =
+            "The 3D viewer runs only when the page is opened from a web address, not as a local file.";
+        }
+      </script>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Data and credits</h2>
+    <p>REHAB24-6 video: &#268;ernek et al., REHAB24-6 (<a href="https://doi.org/10.5281/zenodo.13305826">doi:10.5281/zenodo.13305826</a>),
+      licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Changes: faces blurred,
+      frames cropped and scaled, re-encoded, 3D reconstructions added.</p>
+    <p>AthletePose3D: Yeung et al., 2025.</p>
+    <p>All faces in the gym and REHAB24-6 videos are blurred.</p>
+  </footer>
+
+</main>
+
+<script type="importmap">
+  {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="media/gym-viewer.js?v=2026-11-27"></script>
+</body>
+</html>
