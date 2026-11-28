@@ -20,22 +20,22 @@ body {
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 
-/* ---------- header ---------- */
-.hero { padding: 56px 0 28px; text-align: center; border-bottom: 1px solid var(--line); }
-.hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.2; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.01em; }
+/* ---------- header (compact: header, key numbers and "How it works" fit one laptop screen, so the videos come next) ---------- */
+.hero { padding: 16px 0 10px; text-align: center; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.2; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.01em; }
 .hero h1 .name { color: var(--accent); }
 .authors, .affiliations { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; }
-.authors { gap: 6px 22px; font-size: 1.05rem; font-weight: 600; }
-.affiliations { gap: 2px 18px; margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+.authors { gap: 2px 16px; font-size: 0.95rem; font-weight: 600; }
+.affiliations { gap: 0 14px; margin-top: 2px; color: var(--muted); font-size: 0.82rem; }
 sup { font-size: 0.7em; }
-.status { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.tagline { max-width: 760px; margin: 18px auto 0; font-size: 1.12rem; color: #2b2f37; }
+.status { margin: 6px 0 0; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.tagline { margin: 4px auto 0; font-size: 1rem; color: #2b2f37; }
 
 /* ---------- key numbers ---------- */
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 34px 0 10px; }
-.stat { background: var(--band); border-radius: 10px; padding: 16px 14px; text-align: center; }
-.stat .value { display: block; font-size: 1.7rem; font-weight: 800; color: var(--ink); }
-.stat .label { display: block; margin-top: 4px; font-size: 0.84rem; line-height: 1.35; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 0; }
+.stat { background: var(--band); border-radius: 10px; padding: 10px; text-align: center; }
+.stat .value { display: block; font-size: 1.35rem; line-height: 1.2; font-weight: 800; color: var(--ink); }
+.stat .label { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.3; color: var(--muted); }
 
 /* ---------- sections ---------- */
 section { margin: 52px 0; }
@@ -54,10 +54,18 @@ figcaption strong { color: var(--ink); }
 .grid.two { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
 .grid.two > figure { flex: 0 1 calc(50% - 9px); min-width: 0; }
 
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
-.step { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-.step p { margin: 0; font-size: 0.95rem; color: #2b2f37; }
-.diagram img { max-width: 620px; margin: 0 auto; border-radius: 0; }
+/* "How it works": the three steps stacked beside the diagram */
+#how { margin: 14px 0 24px; }
+#failures { margin-top: 24px; }
+#how h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.how-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.diagram a { display: block; cursor: zoom-in; }      /* opens the full-size diagram */
+.steps { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+.step { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
+.step h3 { font-size: 0.98rem; margin: 0 0 2px; }
+.step p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: #2b2f37; }
+.diagram { margin: 0; }
+.diagram img { max-width: 100%; margin: 0; border-radius: 0; }
 
 footer { margin: 60px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
 footer h2 { font-size: 1.1rem; color: var(--ink); }
@@ -66,7 +74,7 @@ footer a { color: var(--accent); }
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: 1fr; }
+  .how-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .stats { grid-template-columns: 1fr; }
